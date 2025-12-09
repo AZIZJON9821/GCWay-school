@@ -773,6 +773,28 @@ nav {
   margin-top: 1rem;
 }
 
+/* ===== MAP SECTION ===== */
+.map-section {
+  padding: 4rem 1rem;
+  background: var(--dark);
+  text-align: center;
+}
+
+.map-container {
+  max-width: 1300px;
+  max-height: 300px;
+  margin: 2rem auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(247, 147, 30, 0.2);
+}
+
+.map-container iframe {
+  border: none;
+  display: block;
+}
+
 /* ===== FOOTER ===== */
 footer {
   background: linear-gradient(135deg, var(--dark-light) 0%, var(--dark) 100%);

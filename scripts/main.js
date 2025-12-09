@@ -20,8 +20,8 @@ const languageData = {
     author: "Muallif",
     program: "Kurs dasturi",
     pricing: "Narxlar",
-    heroTitle: "Logistikada — faqat natija",
-    heroSubtitle: "Murakkab jarayonlarni sodda qilamiz: xarajatlarni kamaytiramiz, yetkazib berishni tezlashtiramiz, savdoni kengaytiramiz.",
+    heroTitle: "Logistikada professional darajaga chiqing",
+    heroSubtitle: "10 yillik tajribaga asoslangan mualliflik kursi. Nazariyadan holi, faqat real keyslar va natijaga yo'naltirilgan amaliyot.",
     ctaButton: "Kursga yozilish",
     feature1Title: "10 Yillik Tajriba",
     feature1Desc: "Haqiqiy logistika sohasida o'z tajribangizni orttiring",
@@ -42,6 +42,7 @@ const languageData = {
     authorDesc: "Mening maqsadim — sizga shunchaki ma'lumot berish emas, balki sizdan xalqaro bozorda raqobat qila oladigan, mustaqil qaror qabul qiladigan logistika mutaxassisini tayyorlashdir. Mening professional yo'lim — buning isboti.",
     regTitle: "Kursga Yozilish",
     regSubtitle: "Quyidagi formani to'ldiring, biz tez orada siz bilan bog'lanamiz",
+    mapTitle: "Bizning manzil",
     fullNameLabel: "Ism Sharif *",
     fullNamePlaceholder: "Ismingizni kiriting",
     phoneLabel: "Telefon raqam *",
@@ -100,6 +101,7 @@ const languageData = {
     authorDesc: "Моя цель - не просто предоставить информацию, а подготовить специалиста по логистике, который сможет конкурировать на международном рынке и принимать самостоятельные решения. Мой профессиональный путь - тому доказательство.",
     regTitle: "Записаться на курс",
     regSubtitle: "Заполните форму ниже, мы свяжемся с вами в ближайшее время",
+    mapTitle: "Наш адрес",
     fullNameLabel: "ФИО *",
     fullNamePlaceholder: "Введите ваше имя",
     phoneLabel: "Номер телефона *",
@@ -187,6 +189,9 @@ function updateLanguage(lang) {
   // Update registration section
   document.querySelector('.registration-section .section-title').textContent = languageData[lang].regTitle;
   document.querySelector('.registration-section .section-subtitle').textContent = languageData[lang].regSubtitle;
+  
+  // Update map section
+  document.querySelector('.map-section .section-title').textContent = languageData[lang].mapTitle;
   
   document.querySelector('label[for="fullname"]').textContent = languageData[lang].fullNameLabel;
   document.querySelector('#fullname').placeholder = languageData[lang].fullNamePlaceholder;
