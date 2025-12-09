@@ -1,164 +1,415 @@
 // ===== SMOOTH SCROLLING =====
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault()
-    const target = document.querySelector(this.getAttribute("href"))
-    if (target) {
-      window.scrollTo({
-        top: target.offsetTop - 80,
-        behavior: "smooth",
-      })
-    }
-  })
+  anchor.addEventListener("click", function (e) {
+    e.preventDefault()
+    const target = document.querySelector(this.getAttribute("href"))
+    if (target) {
+      window.scrollTo({
+        top: target.offsetTop - 80,
+        behavior: "smooth",
+      })
+    }
+  })
 })
+
+// ===== LANGUAGE SWITCHING FUNCTIONALITY =====
+// Language data with translations
+const languageData = {
+  uz: {
+    home: "Bosh sahifa",
+    author: "Muallif",
+    program: "Kurs dasturi",
+    pricing: "Narxlar",
+    heroTitle: "Logistikada professional darajaga chiqing",
+    heroSubtitle: "10 yillik tajribaga asoslangan mualliflik kursi. Nazariyadan holi, faqat real keyslar va natijaga yo'naltirilgan amaliyot.",
+    ctaButton: "Kursga yozilish",
+    feature1Title: "10 Yillik Tajriba",
+    feature1Desc: "Haqiqiy logistika sohasida o'z tajribangizni orttiring",
+    feature2Title: "Praktik Amaliyot",
+    feature2Desc: "Real keyslar va actual loyihalar orqali o'rganing",
+    programTitle: "Kurs Dasturi : 4 Haftada Professional Bo'ling",
+    programSubtitle: "Har bir modul real-proyectlarni muammolarni hal qilish uchun mo'ljallangan",
+    module1Title: "Logistika Poydevori",
+    module2Title: "Kimlarga To'gri keladi",
+    module3Title: "Seminarda Nimalarni Bilib Olasiz?",
+    pricingTitle: "Barcha Kerakli Bilimlar — Bir Joyda",
+    pricingSubtitle: "Kursimiz sizga nazariyani emas, balki real logistik zanjirlarni qurish va boshqarish uchun zarur bo'lgan amaliy ko'nikmalarni beradi.",
+    pricingHeader: "Kurs Tarkibi",
+    pricingBadge: "To'liq paket",
+    pricingBtn: "Hoziroq Yozilish",
+    authorTitle: "Kurs Muallifi Bilan Tanishing",
+    authorName: "Salom, men Musayeva Nafisa Maratovna",
+    authorDesc: "Mening maqsadim — sizga shunchaki ma'lumot berish emas, balki sizdan xalqaro bozorda raqobat qila oladigan, mustaqil qaror qabul qiladigan logistika mutaxassisini tayyorlashdir. Mening professional yo'lim — buning isboti.",
+    regTitle: "Kursga Yozilish",
+    regSubtitle: "Quyidagi formani to'ldiring, biz tez orada siz bilan bog'lanamiz",
+    fullNameLabel: "Ism Sharif *",
+    fullNamePlaceholder: "Ismingizni kiriting",
+    phoneLabel: "Telefon raqam *",
+    phonePlaceholder: "+998 XX XXX XX XX",
+    telegramLabel: "Telegram",
+    telegramPlaceholder: "@username",
+    experienceLabel: "Tajriba darajasi",
+    experienceOption1: "Tanlang...",
+    experienceOption2: "Boshlanuvchi",
+    experienceOption3: "O'rta darajali",
+    experienceOption4: "Puxta",
+    messageLabel: "Qo'shimcha izoh",
+    messagePlaceholder: "Savollar yoki izohlaringiz...",
+    submitButton: "Yuborish",
+    formNote: "Biz 24 soat ichida javob beramiz",
+    footerText1: "2025 GCWay school. Barcha huquqlar himoyalangan.",
+    footerText2: "Muallif: Musayeva Nafisa Maratovna",
+    alertNamePhone: "❌ Iltimos, Ism va telefon raqamni to'ldiring!",
+    alertPhoneFormat: "❌ Telefon raqam xato formatda. Masalan: 998901234567",
+    telegramMessageTitle: "📚 YANGI TALABA YOZILDI - GCWay SCHOOL",
+    telegramFullName: "👤 Ism Sharif:",
+    telegramPhone: "📱 Telefon:",
+    telegramUsername: "@ Telegram:",
+    telegramExperience: "📊 Tajriba Darajasi:",
+    telegramMessage: "💬 Qo'shimcha izoh:",
+    telegramTime: "🕐 Ariza vaqti:",
+    alertSuccess: "✅ Ariza muvaffaqiyatli Telegram'ga yuborildi!\n\nTez orada siz bilan bog'lanishni kuting.",
+    alertError: "⚠️ Ariza yuborishda xatolik yuz berdi! Iltimos, Bot sozlamalarini (Token/Chat ID) tekshiring yoki keyinroq urinib ko'ring.\n\n Batafsil xato:",
+    submitLoading: "⏳ Yuborilmoqda...",
+    submitSuccess: "✓ Yuborildi!"
+  },
+  ru: {
+    home: "Главная",
+    author: "Автор",
+    program: "Программа курса",
+    pricing: "Цены",
+    heroTitle: "Станьте профессионалом в логистике",
+    heroSubtitle: "Авторский курс на основе 10-летнего опыта. Без теории, только реальные кейсы и практика, ориентированная на результат.",
+    ctaButton: "Записаться на курс",
+    feature1Title: "10 лет опыта",
+    feature1Desc: "Наберитесь опыта в сфере логистики",
+    feature2Title: "Практическое обучение",
+    feature2Desc: "Учитесь на реальных кейсах и проектах",
+    programTitle: "Программа курса: Станьте профессионалом за 4 недели",
+    programSubtitle: "Каждый модуль предназначен для решения реальных проблем проектов",
+    module1Title: "Основы логистики",
+    module2Title: "Для кого подходит",
+    module3Title: "Что вы узнаете на семинаре?",
+    pricingTitle: "Все необходимые знания в одном месте",
+    pricingSubtitle: "Наш курс даст вам практические навыки для построения и управления реальными логистическими цепочками, а не просто теорию.",
+    pricingHeader: "Содержание курса",
+    pricingBadge: "Полный пакет",
+    pricingBtn: "Записаться сейчас",
+    authorTitle: "Познакомьтесь с автором курса",
+    authorName: "Привет, я Мусаева Нафиса Маратовна",
+    authorDesc: "Моя цель - не просто предоставить информацию, а подготовить специалиста по логистике, который сможет конкурировать на международном рынке и принимать самостоятельные решения. Мой профессиональный путь - тому доказательство.",
+    regTitle: "Записаться на курс",
+    regSubtitle: "Заполните форму ниже, мы свяжемся с вами в ближайшее время",
+    fullNameLabel: "ФИО *",
+    fullNamePlaceholder: "Введите ваше имя",
+    phoneLabel: "Номер телефона *",
+    phonePlaceholder: "+998 XX XXX XX XX",
+    telegramLabel: "Телеграм",
+    telegramPlaceholder: "@имя_пользователя",
+    experienceLabel: "Уровень опыта",
+    experienceOption1: "Выбрать...",
+    experienceOption2: "Новичок",
+    experienceOption3: "Средний уровень",
+    experienceOption4: "Продвинутый",
+    messageLabel: "Дополнительные комментарии",
+    messagePlaceholder: "Вопросы или комментарии...",
+    submitButton: "Отправить",
+    formNote: "Мы ответим в течение 24 часов",
+    footerText1: "2025 GCWay school. Все права защищены.",
+    footerText2: "Автор: Мусаева Нафиса Маратовна",
+    alertNamePhone: "❌ Пожалуйста, заполните имя и номер телефона!",
+    alertPhoneFormat: "❌ Неверный формат номера телефона. Например: 998901234567",
+    telegramMessageTitle: "📚 НОВЫЙ СТУДЕНТ ЗАРЕГИСТРИРОВАН - GCWay SCHOOL",
+    telegramFullName: "👤 ФИО:",
+    telegramPhone: "📱 Телефон:",
+    telegramUsername: "@ Телеграм:",
+    telegramExperience: "📊 Уровень опыта:",
+    telegramMessage: "💬 Дополнительные комментарии:",
+    telegramTime: "🕐 Время заявки:",
+    alertSuccess: "✅ Заявка успешно отправлена в Telegram!\n\nСкоро мы с вами свяжемся.",
+    alertError: "⚠️ Произошла ошибка при отправке заявки! Пожалуйста, проверьте настройки бота (Token/Chat ID) или попробуйте позже.\n\n Подробности ошибки:",
+    submitLoading: "⏳ Отправка...",
+    submitSuccess: "✓ Отправлено!"
+  }
+};
+
+// Current language (default is Uzbek)
+let currentLang = 'uz';
+
+// Function to update language
+function updateLanguage(lang) {
+  // Update current language
+  currentLang = lang;
+  
+  // Update navigation
+  document.querySelectorAll('.nav-links a')[0].textContent = languageData[lang].home;
+  document.querySelectorAll('.nav-links a')[1].textContent = languageData[lang].author;
+  document.querySelectorAll('.nav-links a')[2].textContent = languageData[lang].program;
+  document.querySelectorAll('.nav-links a')[3].textContent = languageData[lang].pricing;
+  
+  // Update hero section
+  document.querySelector('.hero h1').textContent = languageData[lang].heroTitle;
+  document.querySelector('.hero p').textContent = languageData[lang].heroSubtitle;
+  document.querySelector('.cta-button').textContent = languageData[lang].ctaButton;
+  
+  // Update features section
+  const featureCards = document.querySelectorAll('.feature-card');
+  if (featureCards.length >= 2) {
+    featureCards[0].querySelector('h3').textContent = languageData[lang].feature1Title;
+    featureCards[0].querySelector('p').textContent = languageData[lang].feature1Desc;
+    featureCards[1].querySelector('h3').textContent = languageData[lang].feature2Title;
+    featureCards[1].querySelector('p').textContent = languageData[lang].feature2Desc;
+  }
+  
+  // Update program section
+  document.querySelector('.program-section .section-title').textContent = languageData[lang].programTitle;
+  document.querySelector('.program-section .section-subtitle').textContent = languageData[lang].programSubtitle;
+  
+  const modules = document.querySelectorAll('.module');
+  if (modules.length >= 3) {
+    modules[0].querySelector('h3').textContent = languageData[lang].module1Title;
+    modules[1].querySelector('h3').textContent = languageData[lang].module2Title;
+    modules[2].querySelector('h3').textContent = languageData[lang].module3Title;
+  }
+  
+  // Update pricing section
+  document.querySelector('.pricing-section .section-title').textContent = languageData[lang].pricingTitle;
+  document.querySelector('.pricing-section .section-subtitle').textContent = languageData[lang].pricingSubtitle;
+  document.querySelector('.pricing-header h3').textContent = languageData[lang].pricingHeader;
+  document.querySelector('.price-badge').textContent = languageData[lang].pricingBadge;
+  document.querySelector('.pricing-button').textContent = languageData[lang].pricingBtn;
+  
+  // Update author section
+  document.querySelector('.author-content h2').textContent = languageData[lang].authorTitle;
+  document.querySelector('.author-content h3').textContent = languageData[lang].authorName;
+  document.querySelector('.author-content p').textContent = languageData[lang].authorDesc;
+  
+  // Update registration section
+  document.querySelector('.registration-section .section-title').textContent = languageData[lang].regTitle;
+  document.querySelector('.registration-section .section-subtitle').textContent = languageData[lang].regSubtitle;
+  
+  document.querySelector('label[for="fullname"]').textContent = languageData[lang].fullNameLabel;
+  document.querySelector('#fullname').placeholder = languageData[lang].fullNamePlaceholder;
+  
+  document.querySelector('label[for="phone"]').textContent = languageData[lang].phoneLabel;
+  document.querySelector('#phone').placeholder = languageData[lang].phonePlaceholder;
+  
+  document.querySelector('label[for="telegram"]').textContent = languageData[lang].telegramLabel;
+  document.querySelector('#telegram').placeholder = languageData[lang].telegramPlaceholder;
+  
+  document.querySelector('label[for="experience"]').textContent = languageData[lang].experienceLabel;
+  const experienceOptions = document.querySelectorAll('#experience option');
+  if (experienceOptions.length >= 4) {
+    experienceOptions[0].textContent = languageData[lang].experienceOption1;
+    experienceOptions[1].textContent = languageData[lang].experienceOption2;
+    experienceOptions[2].textContent = languageData[lang].experienceOption3;
+    experienceOptions[3].textContent = languageData[lang].experienceOption4;
+  }
+  
+  document.querySelector('label[for="message"]').textContent = languageData[lang].messageLabel;
+  document.querySelector('#message').placeholder = languageData[lang].messagePlaceholder;
+  
+  document.querySelector('.submit-button').textContent = languageData[lang].submitButton;
+  document.querySelector('.form-note').textContent = languageData[lang].formNote;
+  
+  // Update footer
+  document.querySelector('footer p').innerHTML = "&copy; " + languageData[lang].footerText1;
+  document.querySelectorAll('footer p')[1].innerHTML = languageData[lang].footerText2;
+  
+  // Update language switcher buttons
+  document.getElementById('uz-btn').classList.toggle('active', lang === 'uz');
+  document.getElementById('ru-btn').classList.toggle('active', lang === 'ru');
+  
+  // Update form validation messages
+  // These are used in the form submission handler, so we update the language data there
+}
+
+// Event listeners for language switcher buttons
+document.getElementById('uz-btn')?.addEventListener('click', () => {
+  updateLanguage('uz');
+});
+
+document.getElementById('ru-btn')?.addEventListener('click', () => {
+  updateLanguage('ru');
+});
+
+// Initialize language on page load
+document.addEventListener('DOMContentLoaded', () => {
+  // Set default language to Uzbek
+  updateLanguage('uz');
+});
 
 // ===== HEADER SCROLL EFFECT =====
 window.addEventListener("scroll", () => {
-  const header = document.querySelector("header")
-  if (window.scrollY > 50) {
-    header.classList.add("scrolled")
-  } else {
-    header.classList.remove("scrolled")
-  }
+  const header = document.querySelector("header")
+  if (window.scrollY > 50) {
+    header.classList.add("scrolled")
+  } else {
+    header.classList.remove("scrolled")
+  }
 })
 
 // ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
 document.addEventListener("DOMContentLoaded", () => {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("animate-element")
-        }
-      })
-    },
-    {
-      threshold: 0.1,
-      rootMargin: "0px 0px -100px 0px",
-    },
-  )
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate-element")
+        }
+      })
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -100px 0px",
+    },
+  )
 
-  document.querySelectorAll(".animate-element").forEach((element) => {
-    observer.observe(element)
-  })
+  document.querySelectorAll(".animate-element").forEach((element) => {
+    observer.observe(element)
+  })
 })
 
 // ===== SCROLL TO REGISTRATION =====
 function scrollToRegistration() {
-  const registrationSection = document.getElementById("registration")
-  if (registrationSection) {
-    window.scrollTo({
-      top: registrationSection.offsetTop - 80,
-      behavior: "smooth",
-    })
-  }
+  // Get the registration section title based on current language
+  const regTitles = {
+    uz: "Kursga Yozilish",
+    ru: "Записаться на курс"
+  };
+  
+  // Find the registration section by its title
+  const allHeaders = document.querySelectorAll('h2');
+  let registrationSection = null;
+  
+  allHeaders.forEach(header => {
+    if (header.textContent === regTitles[currentLang] || 
+        header.textContent === regTitles.uz || 
+        header.textContent === regTitles.ru) {
+      registrationSection = header.closest('section');
+    }
+  });
+  
+  if (registrationSection) {
+    window.scrollTo({
+      top: registrationSection.offsetTop - 80,
+      behavior: "smooth",
+    });
+  } else {
+    // Fallback to ID-based selection
+    const fallbackSection = document.getElementById("registration");
+    if (fallbackSection) {
+      window.scrollTo({
+        top: fallbackSection.offsetTop - 80,
+        behavior: "smooth",
+      });
+    }
+  }
 }
 
 // =======================================================
 // ===== FORM SUBMISSION WITH TELEGRAM BOT (TO'G'IRLANGAN) =====
 // =======================================================
 document.getElementById("registrationForm")?.addEventListener("submit", async function (e) {
-  e.preventDefault()
+  e.preventDefault()
 
-  // ❗️ BOT_TOKEN va CHAT_ID ni TEKSHIRING. Agar xato yuz bersa, bu raqamlar noto'g'ri bo'lishi mumkin.
-  const BOT_TOKEN = "8537082361:AAFuTYwKl205sDxPvQodTXMsR-BIA0qC5q4" 
-  const CHAT_ID = "-1003445621751" 
+  // ❗️ BOT_TOKEN va CHAT_ID ni TEKSHIRING. Agar xato yuz bersa, bu raqamlar noto'g'ri bo'lishi mumkin.
+  const BOT_TOKEN = "8537082361:AAFuTYwKl205sDxPvQodTXMsR-BIA0qC5q4" 
+  const CHAT_ID = "-1003445621751" 
     
-  // Form data collection
-  const telegramUsername = document.getElementById("telegram").value.replace(/^@/, "").trim() 
-  const rawPhone = document.getElementById("phone").value.replace(/[\s\-\+\(\)]/g, "") // Barcha formatlash belgilarini olib tashlash
+  // Form data collection
+  const telegramUsername = document.getElementById("telegram").value.replace(/^@/, "").trim() 
+  const rawPhone = document.getElementById("phone").value.replace(/[\s\-\+\(\)]/g, "") // Barcha formatlash belgilarini olib tashlash
 
-  const formData = {
-    fullname: document.getElementById("fullname").value.trim(),
-    phone: rawPhone,
-    telegram: telegramUsername ? `@${telegramUsername}` : "Berilmadi",
-    experience: document.getElementById("experience").value,
-    message: document.getElementById("message").value.trim(),
-    timestamp: new Date().toLocaleString("uz-UZ", { timeZone: "Asia/Tashkent" }), 
-  }
+  const formData = {
+    fullname: document.getElementById("fullname").value.trim(),
+    phone: rawPhone,
+    telegram: telegramUsername ? `@${telegramUsername}` : "Berilmadi",
+    experience: document.getElementById("experience").value,
+    message: document.getElementById("message").value.trim(),
+    timestamp: new Date().toLocaleString(currentLang === 'uz' ? "uz-UZ" : "ru-RU", { timeZone: "Asia/Tashkent" }), 
+  }
 
-  // Validation
-  if (!formData.fullname || !formData.phone) {
-    alert("❌ Iltimos, Ism va telefon raqamni to'ldiring!")
-    return
-  }
+  // Validation
+  if (!formData.fullname || !formData.phone) {
+    alert(languageData[currentLang].alertNamePhone)
+    return
+  }
 
-  // Phone number validation (Faqat 998 bilan boshlanuvchi 12 ta raqam)
-  const phoneRegex = /^998\d{9}$/ 
-  if (!phoneRegex.test(formData.phone)) {
-    alert("❌ Telefon raqam xato formatda. Masalan: 998901234567")
-    return
-  }
-  
-  // Telegram message formatting (HTML formatidan foydalanish - ishonchliroq)
-  const telegramMessage = `
-<b>📚 YANGI TALABA YOZILDI - GCWay SCHOOL</b>
+  // Phone number validation (Faqat 998 bilan boshlanuvchi 12 ta raqam)
+  const phoneRegex = /^998\d{9}$/ 
+  if (!phoneRegex.test(formData.phone)) {
+    alert(languageData[currentLang].alertPhoneFormat)
+    return
+  }
+  
+  // Telegram message formatting (HTML formatidan foydalanish - ishonchliroq)
+  const telegramMessage = `
+<b>${languageData[currentLang].telegramMessageTitle}</b>
 
-👤 <b>Ism Sharif:</b> ${formData.fullname}
-📱 <b>Telefon:</b> ${formData.phone}
-@ <b>Telegram:</b> ${formData.telegram}
-📊 <b>Tajriba Darajasi:</b> ${formData.experience || "Berilmadi"}
-💬 <b>Qo'shimcha izoh:</b> ${formData.message || "Yo'q"}
-🕐 <b>Ariza vaqti:</b> ${formData.timestamp}
-  `
+${languageData[currentLang].telegramFullName} ${formData.fullname}
+${languageData[currentLang].telegramPhone} ${formData.phone}
+${languageData[currentLang].telegramUsername} ${formData.telegram}
+${languageData[currentLang].telegramExperience} ${formData.experience || "Berilmadi"}
+${languageData[currentLang].telegramMessage} ${formData.message || "Yo'q"}
+${languageData[currentLang].telegramTime} ${formData.timestamp}
+  `
 
-    // Show loading state
-    const submitBtn = this.querySelector(".submit-button")
-    const originalText = submitBtn.textContent
-    submitBtn.textContent = "⏳ Yuborilmoqda..."
-    submitBtn.disabled = true
+    // Show loading state
+    const submitBtn = this.querySelector(".submit-button")
+    const originalText = submitBtn.textContent
+    submitBtn.textContent = languageData[currentLang].submitLoading
+    submitBtn.disabled = true
     
-  try {
-    // Send to Telegram
-    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: telegramMessage,
-        parse_mode: "HTML", // HTML formatiga o'zgartirildi
-      }),
-    })
+  try {
+    // Send to Telegram
+    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: telegramMessage,
+        parse_mode: "HTML", // HTML formatiga o'zgartirildi
+      }),
+    })
 
-    const data = await response.json(); 
+    const data = await response.json(); 
 
-    if (response.ok && data.ok) { // Server va Telegram API muvaffaqiyatini tekshirish
-      // Success message
-      alert(
-        "✅ Ariza muvaffaqiyatli Telegram'ga yuborildi!\n\nTez orada siz bilan bog'lanishni kuting.",
-      )
-      this.reset()
+    if (response.ok && data.ok) { // Server va Telegram API muvaffaqiyatini tekshirish
+      // Success message
+      alert(languageData[currentLang].alertSuccess)
+      this.reset()
 
-      // Visual feedback
-      submitBtn.textContent = "✓ Yuborildi!"
-      submitBtn.style.background = "#10b981"
+      // Visual feedback
+      submitBtn.textContent = languageData[currentLang].submitSuccess
+      submitBtn.style.background = "#10b981"
 
-      setTimeout(() => {
-        submitBtn.textContent = originalText
-        submitBtn.style.background = ""
-        submitBtn.disabled = false
-      }, 3000)
-    } else {
-      // Telegram API xatoligini ko'rsatish
-      console.error("Telegram error:", data)
-      throw new Error(`Telegram xatosi: ${data.description || "Noma'lum xatolik"}`)
-    }
-  } catch (error) {
-    console.error("Error:", error)
-    
-    // Natija xato bo'lsa, foydalanuvchiga aniqroq xabar berish
-    alert(
-      `⚠️ Ariza yuborishda xatolik yuz berdi! Iltimos, Bot sozlamalarini (Token/Chat ID) tekshiring yoki keyinroq urinib ko'ring.\n\n Batafsil xato: ${error instanceof Error ? error.message : "Noma'lum xato"}`,
-    )
+      setTimeout(() => {
+        submitBtn.textContent = originalText
+        submitBtn.style.background = ""
+        submitBtn.disabled = false
+      }, 3000)
+    } else {
+      // Telegram API xatoligini ko'rsatish
+      console.error("Telegram error:", data)
+      throw new Error(`Telegram xatosi: ${data.description || "Noma'lum xatolik"}`)
+    }
+  } catch (error) {
+    console.error("Error:", error)
+    
+    // Natija xato bo'lsa, foydalanuvchiga aniqroq xabar berish
+    alert(
+      `${languageData[currentLang].alertError} ${error instanceof Error ? error.message : "Noma'lum xato"}`,
+    )
 
-    // Reset button
-    const submitBtn = this.querySelector(".submit-button")
-    const originalText = "Yuborish"
-    submitBtn.textContent = originalText
-    submitBtn.disabled = false
-  }
+    // Reset button
+    const submitBtn = this.querySelector(".submit-button")
+    const originalText = languageData[currentLang].submitButton
+    submitBtn.textContent = originalText
+    submitBtn.disabled = false
+  }
 })
 
 // ===== MOBILE MENU =====
