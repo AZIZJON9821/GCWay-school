@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logipro Academy">
+  <defs>
+    <linearGradient id="lpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#F7931E"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f172a" stroke="#F7931E" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M12 16 H20 V40 H29.5 V48 H12 Z" fill="url(#lpGrad)"/>
+  <path fill-rule="evenodd" d="M33.5 16 H43 C48.5 16 52 19.7 52 25 C52 30.3 48.5 34 43 34 H41 V48 H33.5 Z M41 22.5 H42.6 C44.4 22.5 45.4 23.5 45.4 25 C45.4 26.5 44.4 27.5 42.6 27.5 H41 Z" fill="url(#lpGrad)"/>
+</svg>

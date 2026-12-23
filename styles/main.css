@@ -134,6 +134,7 @@ nav {
   background-clip: text;
   font-family: "Space Grotesk", sans-serif;
   transition: var(--transition);
+  white-space: nowrap;
 }
 
 .logo:hover {
@@ -886,7 +887,12 @@ footer p {
   }
 
   nav {
-    padding: 1rem 1.5rem;
+    position: relative;
+    padding: 1rem 1.25rem;
+  }
+
+  .logo {
+    font-size: 1.35rem;
   }
 
   .nav-links {
@@ -919,9 +925,11 @@ footer p {
   /* Language switcher for mobile */
   .language-switcher {
     position: absolute;
-    top: 15px;
-    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 62px;
     margin-right: 0;
+    gap: 0.35rem;
   }
 
   .hero {
@@ -966,7 +974,16 @@ footer p {
   }
 
   .logo {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
+  }
+
+  .lang-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .language-switcher {
+    right: 54px;
   }
 
   .cta-button {

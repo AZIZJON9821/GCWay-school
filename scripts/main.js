@@ -16,6 +16,8 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 // Language data with translations
 const languageData = {
   uz: {
+    pageTitle: "Logipro Academy - Professional logistika kursi",
+    metaDescription: "Logipro Academy - 10 yillik tajribaga asoslangan professional logistika kursi. Nazariyadan holi, faqat real keyslar va natijaga yo'naltirilgan amaliyot.",
     home: "Bosh sahifa",
     author: "Muallif",
     program: "Kurs dasturi",
@@ -58,11 +60,11 @@ const languageData = {
     messagePlaceholder: "Savollar yoki izohlaringiz...",
     submitButton: "Yuborish",
     formNote: "Biz 24 soat ichida javob beramiz",
-    footerText1: "2025 GCWay school. Barcha huquqlar himoyalangan.",
+    footerText1: "2025 Logipro Academy. Barcha huquqlar himoyalangan.",
     footerText2: "Muallif: Musayeva Nafisa Maratovna",
     alertNamePhone: "❌ Iltimos, Ism va telefon raqamni to'ldiring!",
     alertPhoneFormat: "❌ Telefon raqam xato formatda. Masalan: 998901234567",
-    telegramMessageTitle: "📚 YANGI TALABA YOZILDI - GCWay SCHOOL",
+    telegramMessageTitle: "📚 YANGI TALABA YOZILDI - LOGIPRO ACADEMY",
     telegramFullName: "👤 Ism Sharif:",
     telegramPhone: "📱 Telefon:",
     telegramUsername: "@ Telegram:",
@@ -75,6 +77,8 @@ const languageData = {
     submitSuccess: "✓ Yuborildi!"
   },
   ru: {
+    pageTitle: "Logipro Academy - Профессиональный курс логистики",
+    metaDescription: "Logipro Academy - авторский курс логистики на основе 10-летнего опыта. Без теории, только реальные кейсы и практика, ориентированная на результат.",
     home: "Главная",
     author: "Автор",
     program: "Программа курса",
@@ -117,11 +121,11 @@ const languageData = {
     messagePlaceholder: "Вопросы или комментарии...",
     submitButton: "Отправить",
     formNote: "Мы ответим в течение 24 часов",
-    footerText1: "2025 GCWay school. Все права защищены.",
+    footerText1: "2025 Logipro Academy. Все права защищены.",
     footerText2: "Автор: Мусаева Нафиса Маратовна",
     alertNamePhone: "❌ Пожалуйста, заполните имя и номер телефона!",
     alertPhoneFormat: "❌ Неверный формат номера телефона. Например: 998901234567",
-    telegramMessageTitle: "📚 НОВЫЙ СТУДЕНТ ЗАРЕГИСТРИРОВАН - GCWay SCHOOL",
+    telegramMessageTitle: "📚 НОВЫЙ СТУДЕНТ ЗАРЕГИСТРИРОВАН - LOGIPRO ACADEMY",
     telegramFullName: "👤 ФИО:",
     telegramPhone: "📱 Телефон:",
     telegramUsername: "@ Телеграм:",
@@ -142,6 +146,20 @@ let currentLang = 'uz';
 function updateLanguage(lang) {
   // Update current language
   currentLang = lang;
+  document.documentElement.lang = lang;
+  document.title = languageData[lang].pageTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute('content', languageData[lang].metaDescription);
+  }
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) {
+    ogTitle.setAttribute('content', languageData[lang].pageTitle);
+  }
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) {
+    ogDesc.setAttribute('content', languageData[lang].metaDescription);
+  }
   
   // Update navigation
   document.querySelectorAll('.nav-links a')[0].textContent = languageData[lang].home;
@@ -574,6 +592,6 @@ document.querySelectorAll("button").forEach((button) => {
 })
 
 console.log(
-  "%c🚀 GCWay school vebsayti muvaffaqiyatli yuklanishdi!",
+  "%c🚀 Logipro Academy vebsayti muvaffaqiyatli yuklandi!",
   "color: #0ea5e9; font-size: 16px; font-weight: bold; text-shadow: 0 0 10px #0ea5e9;",
 )
